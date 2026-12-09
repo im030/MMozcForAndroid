@@ -109,6 +109,7 @@ public class ClientSidePreference {
   private final boolean rememberLastUsedLanguage;
   private final boolean englishWordSuggestions;
   private final boolean englishWordSuggestionsInsertSpace;
+  private final boolean englishAutoCapitalization;
   private final boolean fullscreenMode;
   private final int flickSensitivity;
   private final EmojiProviderType emojiProviderType;
@@ -141,6 +142,7 @@ public class ClientSidePreference {
     this.qwertyLayoutForAlphabet = qwertyLayoutForAlphabet;
     this.englishWordSuggestions = true;
     this.englishWordSuggestionsInsertSpace = false;
+    this.englishAutoCapitalization = true;
     this.fullscreenMode = fullscreenMode;
     this.flickSensitivity = flickSensitivity;
     this.emojiProviderType = Preconditions.checkNotNull(emojiProviderType);
@@ -214,6 +216,8 @@ public class ClientSidePreference {
         sharedPreferences.getBoolean(PreferenceUtil.PREF_ENGLISH_WORD_SUGGESTIONS_KEY, true);
     englishWordSuggestionsInsertSpace = sharedPreferences.getBoolean(
         PreferenceUtil.PREF_ENGLISH_WORD_SUGGESTIONS_INSERT_SPACE_KEY, false);
+    englishAutoCapitalization = sharedPreferences.getBoolean(
+        PreferenceUtil.PREF_ENGLISH_AUTO_CAPITALIZATION_KEY, true);
     // On large screen device, pref_portrait_fullscreen_key and
     // pref_landscape_fullscreen_key are omitted
     // so below default value "false" is applied.
@@ -282,6 +286,10 @@ public class ClientSidePreference {
 
   public boolean isEnglishWordSuggestionsInsertSpaceEnabled() {
     return englishWordSuggestionsInsertSpace;
+  }
+
+  public boolean isEnglishAutoCapitalizationEnabled() {
+    return englishAutoCapitalization;
   }
 
   public boolean isFullscreenMode() {

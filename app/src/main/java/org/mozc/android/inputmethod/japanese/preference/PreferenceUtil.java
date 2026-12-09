@@ -175,6 +175,8 @@ public class PreferenceUtil {
   public static final String PREF_ENGLISH_WORD_SUGGESTIONS_KEY="pref_english_word_suggestions_key";
   public static final String PREF_ENGLISH_WORD_SUGGESTIONS_INSERT_SPACE_KEY=
       "pref_english_word_suggestions_insert_space_key";
+  public static final String PREF_ENGLISH_AUTO_CAPITALIZATION_KEY=
+      "pref_english_auto_capitalization_key";
   public static final String PREF_CLIPBOARD_HISTORY_LIMIT = "pref_clipboard_history_limit_key";
   public static final String PREF_HAPTIC_FEEDBACK_KEY = "pref_haptic_feedback_key";
   public static final String PREF_HAPTIC_FEEDBACK_DURATION_KEY =

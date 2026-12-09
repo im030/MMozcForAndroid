@@ -45,6 +45,12 @@
         android:key="pref_english_word_suggestions_insert_space_key"
         android:summary="@string/pref_english_word_suggestions_insert_space_description"
         android:title="@string/pref_english_word_suggestions_insert_space_title" />
+
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="pref_english_auto_capitalization_key"
+        android:summary="@string/pref_english_auto_capitalization_description"
+        android:title="@string/pref_english_auto_capitalization_title" />
   </PreferenceCategory>
 
   <PreferenceCategory android:title="@string/pref_software_keyboard_preferences_portrait_title"

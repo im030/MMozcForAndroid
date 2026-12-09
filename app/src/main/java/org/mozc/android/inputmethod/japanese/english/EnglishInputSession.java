@@ -54,6 +54,8 @@ public class EnglishInputSession {
     boolean isEnglishSuggestionsEnabledByPreference();
     /** True if a space should be appended when a suggested word is selected. */
     boolean isInsertSpaceAfterWordEnabled();
+    /** True if the first letter of sentences should be capitalized automatically. */
+    boolean isAutoCapitalizationEnabled();
     boolean isAlphabetKeyboardMode();
     /** Renders the given words as SUGGESTION candidates (ids are page-relative indices). */
     void renderCandidates(List<String> words);
@@ -364,7 +366,8 @@ public class EnglishInputSession {
     autoSpacePending = false;
     if (buffer.length() == 0) {
       c = applyAutoCapitalization(c);
-    } else if (hasCapFlag(InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS)) {
+    } else if (host.isAutoCapitalizationEnabled()
+        && hasCapFlag(InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS)) {
       c = Character.toUpperCase(c);
     }
     buffer.append(c);
@@ -380,8 +383,8 @@ public class EnglishInputSession {
 
   /** Applies editor-requested capitalization (CAP_CHARACTERS / CAP_WORDS / CAP_SENTENCES). */
   private char applyAutoCapitalization(char c) {
-    if (!Character.isLowerCase(c)) {
-      return c;  // explicit shift input wins
+    if (!host.isAutoCapitalizationEnabled() || !Character.isLowerCase(c)) {
+      return c;  // auto-capitalization disabled, or explicit shift input wins
     }
     if (hasCapFlag(InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS)
         || hasCapFlag(InputType.TYPE_TEXT_FLAG_CAP_WORDS)) {

@@ -838,6 +838,12 @@ public class MozcBaseService extends InputMethodService {
     }
 
     @Override
+    public boolean isAutoCapitalizationEnabled() {
+      return propagatedClientSidePreference == null
+          || propagatedClientSidePreference.isEnglishAutoCapitalizationEnabled();
+    }
+
+    @Override
     public boolean isAlphabetKeyboardMode() {
       if (viewManager == null
           || viewManager.getActiveSoftwareKeyboardModel() == null
