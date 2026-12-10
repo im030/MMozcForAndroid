@@ -332,8 +332,9 @@ public class SelectionTracker {
     // 1) Framework invokes this callback when the caret position is updated due to the text
     //    change from IME, i.e. MozcService.
     // 2-1) During composition, users can move the caret position by tapping somewhere around the
-    //    current preedit text.
-    //    NOTE: ApplicationCompatibility#isIgnoringTapEvent() should be taken care of.
+    //    current preedit text. Tapping outside the composition region commits the composing text
+    //    instead (like 2-2), so that the editor's new selection takes effect.
+    //    NOTE: ApplicationCompatibility#isIgnoringMoveToTail() should be taken care of.
     // 2-2) During composition, users can make a selection region by long-tapping somewhere text.
     // 3) Unexpected cursor/selection moving coming from outside of MozcService.
 
@@ -370,6 +371,15 @@ public class SelectionTracker {
         // Ignore move to the tail when isIgnoringMoveToTail is set.
         if (isIgnoringMoveToTail && newPosition == candidatesEnd - candidatesStart) {
           return DO_NOTHING;
+        }
+        if (newSelStart < candidatesStart || newSelStart > candidatesEnd) {
+          // The tap is outside the composition region, i.e. the user wants to move the caret
+          // away from the composing text. Commit the composing text and reset the context (as
+          // in case 2-2), so that the editor's new selection takes effect. Clamping the caret
+          // back into the composition here would keep the composing text anchored at the old
+          // position, and the next keystroke would be inserted there instead of at the tapped
+          // position.
+          return RESET_CONTEXT;
         }
         return newPosition;
       }
